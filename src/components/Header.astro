@@ -2,7 +2,10 @@
 import Icon from "./Icon.astro";
 import site from "../../content/site.json";
 import { shell, mono } from "../lib";
+import { existsSync } from "node:fs";
 const { name, role, location, links } = site.header;
+// The CV link shows only once the PDF is in public/.
+const hasCv = existsSync(`public${links.cv.href}`);
 const linkStyle = `${mono} min-h-11 items-center gap-1.5 whitespace-nowrap text-muted transition-colors hover:text-accent`;
 const navLink = `inline-flex ${linkStyle}`;
 ---
@@ -20,7 +23,7 @@ const navLink = `inline-flex ${linkStyle}`;
       </div>
     </details>
     <nav class="flex w-full items-center justify-between gap-2 border-t border-line lg:w-auto lg:justify-end lg:gap-5 lg:border-0">
-      <a href={links.cv.href} download class={`${navLink} gap-2 text-paper`}><Icon kind="down" />{links.cv.label}</a>
+      {hasCv ? <a href={links.cv.href} download class={`${navLink} gap-2 text-paper`}><Icon kind="down" />{links.cv.label}</a> : <span></span>}
       <a href={links.github.href} target="_blank" rel="noreferrer" class={`${linkStyle} hidden lg:inline-flex`}>{links.github.label} <Icon class="size-3" /></a>
       <a href={links.linkedin.href} target="_blank" rel="noreferrer" class={`${linkStyle} hidden lg:inline-flex`}>{links.linkedin.label} <Icon class="size-3" /></a>
       <a href={links.email.href} class="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap font-mono text-xs text-accent transition-colors hover:text-paper lg:ml-1">{links.email.label}<Icon class="size-3" /></a>
