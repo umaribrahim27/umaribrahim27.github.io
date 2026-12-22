@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import SignalArtwork from "../components/SignalArtwork.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ExperienceCard from "../components/ExperienceCard.astro";
+import ProjectTile from "../components/ProjectTile.astro";
+import Tags from "../components/Tags.astro";
+import site from "../../content/site.json";
+import { shell, mono } from "../lib";
+const [first, middle, last] = site.header.name.split(" ");
+---
+<Base title={`${site.header.name} · ${site.header.role}`}>
+  <main>
+    <section id="intro" data-section="intro" class="relative isolate overflow-hidden border-b border-line">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#83a9ff10_1px,transparent_1px),linear-gradient(to_bottom,#83a9ff10_1px,transparent_1px)] bg-size-[36px_36px] [mask-image:linear-gradient(110deg,transparent_16%,black_89%)]"></div>
+      <div class={`${shell} relative flex min-h-[388px] items-center pt-13 pb-13 md:pt-17 md:pb-17`}>
+        <div class="relative z-10 w-full md:max-w-[66%]">
+          <div aria-hidden="true" class="mb-7 h-px w-10 bg-accent md:mb-8"></div>
+          <h1 class="text-[clamp(2.55rem,9.6vw,4.8rem)] font-semibold leading-[.99] tracking-[-.075em] md:text-[clamp(4rem,6.45vw,6.2rem)]">{first} <span class="block">{middle} <span class="text-accent">{last}</span></span></h1>
+          <p class="mt-6 max-w-[535px] text-base leading-[1.7] text-muted md:mt-7 md:text-lg">{site.intro}</p>
+        </div>
+        <div class="pointer-events-none absolute -right-28 bottom-6 w-[350px] opacity-20 md:top-1/2 md:right-[-1%] md:bottom-auto md:w-[44%] md:-translate-y-1/2 md:opacity-100"><SignalArtwork /></div>
+      </div>
+    </section>
+
+    <div class={`${shell} space-y-13 pt-10 pb-14 md:space-y-16 md:pt-12 md:pb-19`}>
+      <section id="experiences" data-section="experiences">
+        <SectionHeading>Experience</SectionHeading>
+        <div class="grid gap-3.5 lg:grid-cols-3">{site.experiences.map((x) => <ExperienceCard experience={x} />)}</div>
+      </section>
+
+      <section id="projects" data-section="projects">
+        <SectionHeading>Projects</SectionHeading>
+        <div class="space-y-8 md:space-y-10">
+          {site.projectGroups.map((g) => (
+            <div id={g.id} data-component="project-group">
+              <h3 class={`${mono} mb-3.5 text-accent`}>{g.title}</h3>
+              <div class="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">{g.projects.map((p) => <ProjectTile project={p} />)}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="skills" data-section="skills">
+        <SectionHeading>Skills</SectionHeading>
+        <Tags tags={site.skills} />
+      </section>
+    </div>
+  </main>
+</Base>

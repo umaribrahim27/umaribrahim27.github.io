@@ -1,0 +1,12 @@
+# Confidential background material: never commit or publish
+reference/
+.env
+.DS_Store
+node_modules/
+dist/
+.astro/
+# Private working files: claim rules, prompts and design exports stay local
+BRIEF.md
+CLAUDE.md
+FIGMA_HANDOFF.md
+*.make

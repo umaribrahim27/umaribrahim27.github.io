@@ -1,0 +1,9 @@
+---
+import Icon from "../Icon.astro";
+interface Props { label?: string }
+const { label } = Astro.props;
+---
+<div class="relative mx-auto grid h-9 w-full place-items-center text-label">
+  <Icon kind="down" class="size-5" />
+  {label && <span class="absolute top-1/2 left-[calc(50%+12px)] -translate-y-1/2 font-mono text-xs text-muted">{label}</span>}
+</div>

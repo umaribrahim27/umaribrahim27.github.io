@@ -1,0 +1,15 @@
+---
+// Fashion & Trends: the copilot loop and the forecasting flow. Pass which="ops" or which="forecast".
+import DiagramFrame from "./DiagramFrame.astro";
+import Flow from "./Flow.astro";
+import type { Node } from "./DiagramNode.astro";
+interface Props { which: "ops" | "forecast" }
+const ops: Node[] = [
+  { text: "Manager's question" }, { text: "GPT-4 picks a tool", tone: "model" }, { text: "Guarded tool layer" }, { text: "Read-only query on production data", tone: "data" }, { text: "Python calculation" }, { text: "GPT-4", tone: "model" }, { text: "Answer" },
+];
+const forecast: Node[] = [
+  { text: "Employee, social-security and expense history", tone: "data" }, { text: "Forecasting", tone: "model" }, { text: "Monthly and annual personnel-cost projections" }, { text: "FastAPI" }, { text: "Streamlit dashboard" },
+];
+const { which } = Astro.props;
+---
+<DiagramFrame id={which === "ops" ? "diagram" : undefined}><Flow nodes={which === "ops" ? ops : forecast} /></DiagramFrame>

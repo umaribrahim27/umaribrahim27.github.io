@@ -1,0 +1,46 @@
+---
+import Icon from "../Icon.astro";
+import DiagramFrame from "./DiagramFrame.astro";
+import DiagramNode, { type Node } from "./DiagramNode.astro";
+import Down from "./Down.astro";
+const branches: { agent: string; target: Node }[] = [
+  { agent: "arXiv agent", target: { text: "arXiv", tone: "data" } },
+  { agent: "Semantic Scholar agent", target: { text: "Semantic Scholar", tone: "data" } },
+  { agent: "PDF ingestion agent", target: { text: "Docling: text, tables, figures" } },
+];
+---
+<DiagramFrame id="diagram">
+  <div class="mx-auto max-w-[880px]">
+    <div class="pr-10 sm:pr-16">
+      <div class="mx-auto max-w-[280px]"><DiagramNode node={{ text: "Research question" }} /><Down /></div>
+    </div>
+    <div class="relative pr-10 pl-2 sm:pr-16 sm:pl-0">
+      <div class="absolute top-[30px] right-2 bottom-[30px] left-[min(calc(100%-2.5rem),calc(50%+7.75rem))] border-t border-r border-b border-dashed border-accent/55 sm:left-[calc(50%+6.75rem)]"><span class="absolute top-1/2 -right-2 -translate-y-1/2 bg-panel px-0.5 py-1 font-mono text-xs text-accent [writing-mode:vertical-rl]">brief</span><Icon kind="left" class="absolute -bottom-2.5 -left-1 size-5 text-accent" /></div>
+      <DiagramNode node={{ text: "Supervisor (Qwen2.5-VL-7B, base)", tone: "model" }} class="relative mx-auto max-w-[280px]" />
+      <div aria-hidden="true" class="relative h-4">
+        <span class="absolute inset-y-0 left-1/2 border-l border-accent/45"></span>
+        <span class="absolute bottom-0 -left-3 w-[calc(50%+.75rem)] border-t border-accent/45 sm:hidden"></span>
+      </div>
+      <div class="relative grid sm:grid-cols-3 sm:gap-x-3">
+        {branches.map(({ agent, target }, i) => (
+          <div class="relative">
+            <span aria-hidden="true" class={`absolute top-0 -left-3 border-l border-accent/45 sm:hidden ${i === 2 ? "h-[18px]" : "h-full"}`}></span>
+            <span aria-hidden="true" class="absolute top-[18px] -left-3 w-[calc(50%+.75rem-8px)] border-t border-accent/45 sm:hidden"></span>
+            <span aria-hidden="true" class={`absolute top-0 hidden border-t border-accent/45 sm:block ${i === 0 ? "right-[-6px] left-1/2" : i === 1 ? "-inset-x-[6px]" : "right-1/2 left-[-6px]"}`}></span>
+            <Down label="task" />
+            <DiagramNode node={{ text: agent }} />
+            <Down label="MCP" />
+            <DiagramNode node={target} />
+          </div>
+        ))}
+        <div class="sm:col-start-3"><Down /><DiagramNode node={{ text: "Qdrant", tone: "data" }} /><Down /><DiagramNode node={{ text: "Cross-encoder rerank" }} /></div>
+      </div>
+      <div class="relative h-9">
+        <div aria-hidden="true" class="absolute top-0 right-[calc((100%-1.5rem)/6)] bottom-3 left-1/2 hidden border-r border-b border-label/65 sm:block"></div>
+        <Icon kind="down" class="absolute bottom-0 left-1/2 size-5 -translate-x-1/2 text-label" />
+      </div>
+      <DiagramNode node={{ text: "Reader (Qwen2.5-VL-7B + QLoRA)", tone: "model" }} class="relative mx-auto max-w-[280px]" />
+    </div>
+    <div class="pr-10 pl-2 sm:pr-16 sm:pl-0"><div class="mx-auto max-w-[280px]"><Down /><DiagramNode node={{ text: "Answer with page citations" }} /><Down /><DiagramNode node={{ text: "LLM judge" }} /></div></div>
+  </div>
+</DiagramFrame>

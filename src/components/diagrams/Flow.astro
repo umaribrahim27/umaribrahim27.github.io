@@ -1,0 +1,14 @@
+---
+import Icon from "../Icon.astro";
+import DiagramNode, { type Node } from "./DiagramNode.astro";
+interface Props { nodes: Node[] }
+const { nodes } = Astro.props;
+---
+<div class="flex flex-col items-stretch lg:flex-row">
+  {nodes.map((node, i) => (
+    <div class={`flex min-w-0 flex-col lg:flex-row ${i ? "lg:flex-[1.2]" : "lg:flex-1"}`}>
+      {i > 0 && <span aria-hidden="true" class="grid h-7 shrink-0 place-items-center text-label lg:h-auto lg:w-6"><Icon kind="down" class="size-4 lg:hidden" /><Icon kind="right" class="hidden size-4 lg:block" /></span>}
+      <DiagramNode node={node} class="grow" />
+    </div>
+  ))}
+</div>

@@ -1,0 +1,38 @@
+---
+import Icon from "../Icon.astro";
+import DiagramFrame from "./DiagramFrame.astro";
+import DiagramNode, { type Node } from "./DiagramNode.astro";
+import Flow from "./Flow.astro";
+const nodes: Node[] = [
+  { text: "140 GHz FMCW radar" }, { text: "Chest motion signal" }, { text: "Deep learning model (TCN)", tone: "model" }, { text: "Beat positions" }, { text: "Beat-to-beat intervals" },
+];
+---
+<DiagramFrame id="diagram">
+  <div class="hidden lg:block">
+    <Flow nodes={nodes} />
+    <div class="relative grid h-25 grid-cols-5 items-end">
+      <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 500 100" class="absolute inset-0 h-full w-full text-mint/65">
+        <path d="M350 70V34H250V3m100 31h100V3" fill="none" stroke="currentColor" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
+        <path d="m247 10 3-7 3 7m194 0 3-7 3 7" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="absolute top-5 left-[51%] bg-panel px-1 font-mono text-xs text-mint">labels and scoring</span>
+      <DiagramNode node={{ text: "ECG reference", tone: "data" }} class="relative col-start-4 min-h-10!" />
+    </div>
+  </div>
+  <div class="grid grid-cols-[minmax(0,1fr)_minmax(82px,.6fr)] grid-rows-[repeat(4,76px)_60px] items-start gap-x-4 lg:hidden">
+    {nodes.map((node, i) => (
+      <div class="col-start-1" style={`grid-row: ${i + 1}`}>
+        <DiagramNode node={node} class="h-[60px]" />
+        {i < 4 && <Icon kind="down" class="mx-auto size-4 text-label" />}
+      </div>
+    ))}
+    <div class="relative col-start-2 row-start-3 row-span-3 h-full">
+      <svg aria-hidden="true" viewBox="0 0 100 212" preserveAspectRatio="none" class="absolute -left-4 top-0 h-full w-[calc(100%+1rem)] text-mint/65">
+        <path d="M57 31H2m55 152H2m55 0V31" fill="none" stroke="currentColor" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
+        <path d="m8 27-6 4 6 4m0 144-6 4 6 4" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="absolute top-3 left-0 w-full bg-panel px-1 text-center font-mono text-xs leading-tight text-mint">labels and scoring</span>
+      <DiagramNode node={{ text: "ECG reference", tone: "data" }} class="relative top-[76px]" />
+    </div>
+  </div>
+</DiagramFrame>

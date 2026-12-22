@@ -1,0 +1,19 @@
+---
+// Figma project tile, extended for BRIEF.md's "More projects" cards: year, tagline, pitch.
+import Icon from "./Icon.astro";
+import Tags from "./Tags.astro";
+interface Props { project: any }
+const p = Astro.props.project;
+---
+<article id={p.id} data-component="project-tile" class="flex flex-col border border-line bg-panel px-5 pt-4 pb-5 transition-colors hover:border-accent/55 md:px-6 md:pb-6">
+  <p class="font-mono text-xs leading-relaxed text-label">{p.year}</p>
+  <h3 class="text-[23px] font-semibold leading-[1.15] tracking-[-.04em]">
+    {p.href
+      ? <a href={p.href} target="_blank" rel="noreferrer" class="inline-flex min-h-11 items-center gap-2 hover:text-accent">{p.title}<Icon class="size-4 text-accent" /></a>
+      : <span class="inline-flex min-h-11 items-center">{p.title}</span>}
+  </h3>
+  <p class="mt-1 text-sm font-semibold leading-relaxed text-paper">{p.tagline}</p>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{p.pitch}</p>
+  {p.metrics && <p class="mt-4 border-l border-accent pl-3 font-mono text-xs leading-relaxed text-accent">{p.metrics}</p>}
+  <div class="mt-auto pt-5"><Tags tags={p.tags} /></div>
+</article>

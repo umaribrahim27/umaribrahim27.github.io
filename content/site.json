@@ -1,0 +1,227 @@
+{
+  "header": {
+    "name": "Muhammad Umar Ibrahim",
+    "role": "AI Engineer",
+    "location": "Paris",
+    "links": {
+      "cv": {
+        "label": "CV (PDF)",
+        "href": "/Ibrahim_CV_AI_Engineer.pdf"
+      },
+      "github": {
+        "label": "GitHub",
+        "href": "https://github.com/umaribrahim27"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/umaribrahim32b/"
+      },
+      "email": {
+        "label": "umaribrahim32b@gmail.com",
+        "href": "mailto:umaribrahim32b@gmail.com"
+      }
+    }
+  },
+  "intro": "AI engineer who builds LLM agents and RAG systems with evals and guardrails, backed by deep learning research at imec. M.Sc. AI Systems (EPITA), Paris.",
+  "experiences": [
+    {
+      "id": "imec",
+      "title": "Deep learning for contactless heart monitoring",
+      "org": "imec / KU Leuven",
+      "role": "Research internship",
+      "dates": "Feb 2026 to Sep 2026",
+      "location": "Leuven, Belgium",
+      "summary": "Brought deep learning into imec's radar heart monitoring. A 44k-parameter TCN times each heartbeat to 13.1 ± 4.8 ms on people it has never seen.",
+      "emphasis": "13.1 ± 4.8 ms",
+      "tags": [
+        "PyTorch",
+        "TCN",
+        "Conv-TasNet",
+        "Signal processing",
+        "Cross-validation"
+      ]
+    },
+    {
+      "id": "researchgraph",
+      "title": "ResearchGraph: a multimodal research assistant",
+      "org": "Invictus Solutions",
+      "role": null,
+      "dates": "Sep 2024 to Jun 2025",
+      "location": "Hybrid",
+      "summary": "Co-built a multimodal research assistant: a supervisor runs 3 tool-calling agents over MCP, papers parsed by Docling; fine-tuned Qwen2.5-VL-7B with QLoRA as the page reader.",
+      "emphasis": "3 tool-calling agents",
+      "tags": [
+        "LangGraph",
+        "MCP",
+        "Docling",
+        "Qdrant",
+        "QLoRA",
+        "vLLM"
+      ],
+      "demo": "https://huggingface.co/spaces/umaribrahim27/researchgraph",
+      "source": "https://github.com/umaribrahim27/researchgraph-rag"
+    },
+    {
+      "id": "fashion-trends",
+      "title": "LLM operations copilot",
+      "org": "Fashion & Trends",
+      "role": null,
+      "dates": "Jun 2024 to Jan 2025",
+      "location": "Pakistan",
+      "summary": "Managers ask plain-language questions about weaving, knitting and dyeing data. GPT-4 picks guarded, read-only tools and Python does the maths. Plus workforce-cost forecasting for HR and finance.",
+      "emphasis": "guarded, read-only tools",
+      "tags": [
+        "GPT-4 function calling",
+        "Python",
+        "FastAPI",
+        "Streamlit",
+        "Forecasting"
+      ]
+    }
+  ],
+  "projectGroups": [
+    {
+      "id": "sensing-health",
+      "title": "Sensing & health",
+      "projects": [
+        {
+          "id": "integraglove",
+          "title": "IntegraGlove: a wearable that reads tremor",
+          "year": "2023 to 2024",
+          "tagline": "Hand tremor and gestures, measured and classified on a microcontroller.",
+          "pitch": "A multimodal glove for elderly and Parkinson's care. Flex sensors, an IMU and vital-sign sensors feed quantized CNN and SVM models running in real time on an ESP32, with firmware in C/C++. Results stream over MQTT to dashboards that alert caregivers.",
+          "metrics": null,
+          "tags": [
+            "ESP32",
+            "C/C++",
+            "TensorFlow Lite Micro",
+            "Quantized CNNs/SVMs",
+            "MQTT"
+          ],
+          "href": null
+        },
+        {
+          "id": "fall-detection",
+          "title": "Contactless fall detection with mmWave radar",
+          "year": "NUST, 2023 to 2024",
+          "tagline": "Spotting a fall without a camera or a wearable.",
+          "pitch": "I helped launch this project. I benchmarked and selected the radar hardware (Acconeer 60 GHz modules on a Raspberry Pi 4), designed and ran the data collection with people falling, sitting and walking, and came up with the core detection idea: watch for a sudden drop in a person's height. That idea carried the project into its next stage, real-time fall detection from 3D radar point clouds on a TI FMCW radar, built by the project's final-year team.",
+          "metrics": null,
+          "tags": [
+            "60 GHz radar",
+            "Raspberry Pi 4",
+            "Python",
+            "Signal processing"
+          ],
+          "href": null
+        },
+        {
+          "id": "gait",
+          "title": "Who is walking? Gait identification with graphs and video",
+          "year": "NUST, co-authored manuscript (unpublished)",
+          "tagline": "Recognising people from how they walk, even in a heavy coat.",
+          "pitch": "A model that fuses body skeletons (HRNet keypoints through a multi-branch graph network) with raw video (a 3D CNN) through attention, trained with a supervised contrastive loss on CASIA-B. I proposed the attention mechanism and co-built and trained the fused model. As reported in the manuscript, my self-attention gave the biggest jump on the hardest case, people wearing coats (88.7% to 95.7% Rank-1).",
+          "metrics": null,
+          "tags": [
+            "PyTorch",
+            "Graph convolutional networks",
+            "3D CNNs",
+            "Attention",
+            "Contrastive learning"
+          ],
+          "href": null
+        }
+      ]
+    },
+    {
+      "id": "llm-production",
+      "title": "LLMs, agents & production ML",
+      "projects": [
+        {
+          "id": "footyintel",
+          "title": "FootyIntel",
+          "year": "2026",
+          "tagline": "An LLM agent that only ships when its evals pass.",
+          "pitch": "Football-analytics agent with RAG and live-stats tool calling. FastAPI, LangGraph, ChromaDB RAG, FastMCP server. CI/CD with GitHub Actions gated on automated evals, MLflow tracking and drift monitoring.",
+          "metrics": "100% tool accuracy, 4.6/5 LLM judge, 3.1 s latency (on 10 eval cases)",
+          "tags": [
+            "LangGraph",
+            "FastMCP",
+            "ChromaDB",
+            "MLflow",
+            "GitHub Actions"
+          ],
+          "href": "https://github.com/umaribrahim27/footy_intel"
+        },
+        {
+          "id": "audio-forensics",
+          "title": "Audio Deepfake Forensics",
+          "year": "M.Sc. project, EPITA",
+          "tagline": "Catching fake voices and checking what they claim.",
+          "pitch": "ASVspoof 2019. CNN on Mel spectrograms plus BiLSTM on MFCC/LFCC/CQCC features, Grad-CAM to localise fake segments, and a Faster-Whisper transcript checked against Wikipedia with NLI.",
+          "metrics": null,
+          "tags": [
+            "PyTorch",
+            "CNN",
+            "BiLSTM",
+            "Grad-CAM",
+            "Faster-Whisper",
+            "NLI"
+          ],
+          "href": "https://github.com/umaribrahim27/Audio-Forensics-Pipeline"
+        },
+        {
+          "id": "car-price",
+          "title": "Used-car price prediction: a full MLOps pipeline",
+          "year": "2025",
+          "tagline": "Not just a model: the whole system around it.",
+          "pitch": "A production-style ML system built end to end. Airflow orchestrates the ETL, Great Expectations blocks bad data before it reaches the model, PostgreSQL stores it, scikit-learn models are versioned in MLflow, FastAPI serves predictions, Grafana monitors the system and Streamlit puts it in front of users. Architected for continuous retraining.",
+          "metrics": null,
+          "tags": [
+            "Airflow",
+            "Great Expectations",
+            "PostgreSQL",
+            "scikit-learn",
+            "MLflow",
+            "FastAPI",
+            "Grafana",
+            "Streamlit"
+          ],
+          "href": "https://github.com/umaribrahim27/ml-pipeline-car-price-prediction"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    "Python",
+    "PyTorch",
+    "LangGraph",
+    "MCP",
+    "RAG",
+    "vLLM",
+    "QLoRA/LoRA",
+    "Qdrant",
+    "FastAPI",
+    "Docker",
+    "MLflow",
+    "GitHub Actions",
+    "AWS"
+  ],
+  "education": [
+    {
+      "degree": "M.Sc. AI Systems",
+      "school": "EPITA",
+      "location": "Paris",
+      "dates": "2025 to 2026"
+    },
+    {
+      "degree": "B.E. Electrical Engineering",
+      "school": "NUST",
+      "location": null,
+      "dates": "2020 to 2024"
+    }
+  ],
+  "footer": {
+    "note": "Built as a static site. ResearchGraph demo hosted on Hugging Face Spaces."
+  }
+}

@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+import site from "../../content/site.json";
+import { shell, mono } from "../lib";
+const { links } = site.header;
+const link = "inline-flex min-h-11 items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent";
+---
+<footer id="footer" data-section="footer" class="border-t border-line bg-panel">
+  <div class={`${shell} pt-8 pb-5 md:pt-10`}>
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-start">
+      <section id="education" data-section="education">
+        <h2 class={`${mono} mb-3 text-accent`}>Education</h2>
+        {site.education.map((e, i) => (
+          <p class={`text-sm leading-6 ${i ? "text-muted" : ""}`}>{e.degree}, {e.school}{e.location ? `, ${e.location}` : ""} ({e.dates})</p>
+        ))}
+      </section>
+      <div class="flex flex-wrap gap-x-5">
+        <a href={links.email.href} class={`${link} text-accent`}>{links.email.label}<Icon class="size-3" /></a>
+        <a href={links.linkedin.href} target="_blank" rel="noreferrer" class={link}>{links.linkedin.label} <Icon class="size-3" /></a>
+        <a href={links.github.href} target="_blank" rel="noreferrer" class={link}>{links.github.label} <Icon class="size-3" /></a>
+      </div>
+    </div>
+    <p class="mt-4 border-t border-line pt-5 font-mono text-xs leading-relaxed text-label md:mt-7">{site.footer.note}</p>
+  </div>
+</footer>

@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import site from "../../content/site.json";
+import { shell, mono } from "../lib";
+const { name, role, location, links } = site.header;
+const linkStyle = `${mono} min-h-11 items-center gap-1.5 whitespace-nowrap text-muted transition-colors hover:text-accent`;
+const navLink = `inline-flex ${linkStyle}`;
+---
+<header id="header" data-section="header" class="relative z-10 border-b border-line">
+  <div class={`${shell} flex min-h-[74px] flex-wrap items-center justify-between gap-x-4 lg:flex-nowrap`}>
+    <div class="flex grow flex-col items-start py-3 lg:flex-row lg:items-center lg:gap-5">
+      <a href="/" class="flex min-h-11 items-center whitespace-nowrap text-[15px] font-bold tracking-tight transition-colors hover:text-accent">{name}</a>
+      <span class={`${mono} -mt-1.5 whitespace-nowrap text-label lg:mt-0 lg:border-l lg:border-line lg:pl-5`}>{role}, {location}</span>
+    </div>
+    <details class="relative self-start pt-3 lg:hidden">
+      <summary aria-label="GitHub and LinkedIn" class="grid size-11 cursor-pointer list-none place-items-center border border-line text-muted hover:border-accent hover:text-accent [&::-webkit-details-marker]:hidden"><Icon kind="more" /></summary>
+      <div class="absolute right-0 top-full grid min-w-36 border border-line bg-panel px-4">
+        <a href={links.github.href} target="_blank" rel="noreferrer" class={navLink}>{links.github.label} <Icon /></a>
+        <a href={links.linkedin.href} target="_blank" rel="noreferrer" class={navLink}>{links.linkedin.label} <Icon /></a>
+      </div>
+    </details>
+    <nav class="flex w-full items-center justify-between gap-2 border-t border-line lg:w-auto lg:justify-end lg:gap-5 lg:border-0">
+      <a href={links.cv.href} download class={`${navLink} gap-2 text-paper`}><Icon kind="down" />{links.cv.label}</a>
+      <a href={links.github.href} target="_blank" rel="noreferrer" class={`${linkStyle} hidden lg:inline-flex`}>{links.github.label} <Icon class="size-3" /></a>
+      <a href={links.linkedin.href} target="_blank" rel="noreferrer" class={`${linkStyle} hidden lg:inline-flex`}>{links.linkedin.label} <Icon class="size-3" /></a>
+      <a href={links.email.href} class="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap font-mono text-xs text-accent transition-colors hover:text-paper lg:ml-1">{links.email.label}<Icon class="size-3" /></a>
+    </nav>
+  </div>
+</header>

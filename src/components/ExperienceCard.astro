@@ -1,0 +1,24 @@
+---
+import Icon from "./Icon.astro";
+import Tags from "./Tags.astro";
+import Action from "./Action.astro";
+interface Props { experience: any }
+const { id, title, org, role, dates, location, summary, emphasis, tags, demo } = Astro.props.experience;
+const [before, after] = summary.split(emphasis);
+const tone = id === "imec" ? "text-accent" : id === "researchgraph" ? "text-mint" : "text-copper";
+---
+<article id={id} data-component="experience-card" class="group flex flex-col border border-line bg-panel p-5 transition-colors hover:border-accent/55 md:p-6">
+  <div class="mb-5 flex items-center justify-between">
+    <span class={`grid size-10 place-items-center border border-current/30 bg-canvas ${tone}`}><Icon kind={id} class="size-5" /></span>
+    <span aria-hidden="true" class="size-2 border-t border-r border-label/60"></span>
+  </div>
+  <h3 class="text-[25px] font-semibold leading-[1.12] tracking-[-.045em] lg:min-h-[84px] xl:min-h-[56px]">{title}</h3>
+  <p class="mt-3 text-sm font-semibold text-paper">{org}{role && ` · ${role}`}</p>
+  <p class="mt-1 font-mono text-xs leading-relaxed text-label">{dates} · {location}</p>
+  <p class="mt-4 mb-5 border-t border-line pt-4 text-sm leading-[1.7] text-muted">{before}<strong class="font-semibold text-paper">{emphasis}</strong>{after}</p>
+  <div class="mt-auto"><Tags tags={tags} /></div>
+  <div class="mt-5 flex flex-wrap gap-2">
+    <Action href={`/${id}`} primary>Walkthrough</Action>
+    {demo && <Action href={demo}>Live demo</Action>}
+  </div>
+</article>

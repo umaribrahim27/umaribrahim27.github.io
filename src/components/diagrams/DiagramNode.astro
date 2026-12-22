@@ -1,0 +1,7 @@
+---
+export type Node = { text: string; tone?: "model" | "data" };
+interface Props { node: Node; class?: string }
+const { node, class: cls = "" } = Astro.props;
+const tone = node.tone === "model" ? "border-accent/65 bg-[#182237] text-accent" : node.tone === "data" ? "border-mint/45 bg-[#14201d] text-mint" : "border-label/40 bg-canvas text-paper";
+---
+<div class={`grid min-h-[60px] min-w-0 place-items-center border px-2.5 py-2 text-center font-mono text-xs leading-relaxed wrap-anywhere ${tone} ${cls}`}>{node.text}</div>

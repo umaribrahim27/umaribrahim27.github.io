@@ -1,0 +1,9 @@
+---
+interface Props { id?: string }
+const { id } = Astro.props;
+---
+<div id={id} data-component="diagram" class="relative border border-line bg-panel bg-[linear-gradient(to_right,#83a9ff0a_1px,transparent_1px),linear-gradient(to_bottom,#83a9ff0a_1px,transparent_1px)] bg-size-[24px_24px] p-4 md:p-7">
+  <span aria-hidden="true" class="absolute top-0 left-0 size-2 border-t border-l border-accent"></span>
+  <span aria-hidden="true" class="absolute right-0 bottom-0 size-2 border-r border-b border-accent"></span>
+  <slot />
+</div>

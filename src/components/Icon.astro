@@ -1,0 +1,14 @@
+---
+interface Props { kind?: "out" | "right" | "left" | "down" | "more" | "imec" | "researchgraph" | "fashion-trends"; class?: string }
+const { kind = "out", class: cls = "size-4" } = Astro.props;
+---
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true" class={`shrink-0 ${cls}`}>
+  {kind === "out" && <path d="M5 15 15 5M6 5h9v9" />}
+  {kind === "right" && <path d="M3 10h13m-5-5 5 5-5 5" />}
+  {kind === "left" && <path d="M17 10H4m5-5-5 5 5 5" />}
+  {kind === "down" && <path d="M10 3v13m-5-5 5 5 5-5" />}
+  {kind === "more" && <><circle cx="4" cy="10" r="1" /><circle cx="10" cy="10" r="1" /><circle cx="16" cy="10" r="1" /></>}
+  {kind === "imec" && <path d="M1 10h4l2-5 3 11 3-12 2 6h4" />}
+  {kind === "researchgraph" && <><path d="M10 7v4m-6 3v-3h12v3" /><rect x="8" y="3" width="4" height="4" /><rect x="2" y="14" width="4" height="4" /><rect x="14" y="14" width="4" height="4" /></>}
+  {kind === "fashion-trends" && <path d="m3 5 5 5-5 5m7 0h7" />}
+</svg>

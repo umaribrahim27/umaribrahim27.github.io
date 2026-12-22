@@ -1,0 +1,11 @@
+---
+import Icon from "./Icon.astro";
+import { mono, isExternal } from "../lib";
+interface Props { href: string; primary?: boolean }
+const { href, primary = false } = Astro.props;
+const ext = isExternal(href);
+---
+<a href={href} target={ext ? "_blank" : undefined} rel={ext ? "noreferrer" : undefined}
+  class={`${mono} inline-flex min-h-11 items-center justify-between gap-3 border px-3.5 transition-colors ${primary ? "border-paper bg-paper text-canvas hover:border-accent hover:bg-accent" : "border-line text-paper hover:border-accent hover:text-accent"}`}>
+  <slot /><Icon kind={ext ? "out" : "right"} />
+</a>
