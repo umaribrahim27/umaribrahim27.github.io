@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import Action from "../components/Action.astro";
 import RadarDiagram from "../components/diagrams/RadarDiagram.astro";
 import ResearchDiagram from "../components/diagrams/ResearchDiagram.astro";
 import OperationsDiagrams from "../components/diagrams/OperationsDiagrams.astro";
@@ -28,7 +27,6 @@ const body = "min-w-0 space-y-4 text-[15px] leading-[1.8] text-muted md:text-bas
         <a href="/" class={`${mono} inline-flex min-h-11 items-center gap-2 text-accent hover:text-paper`}><Icon kind="left" />Back</a>
         <h1 class="mt-5 max-w-[950px] text-[clamp(2.65rem,6.6vw,6.1rem)] font-semibold leading-[.99] tracking-[-.07em]">{x.title}</h1>
         <p class="mt-5 max-w-3xl font-mono text-xs leading-[1.8] text-muted md:mt-7 md:text-sm">{x.org}{x.role && ` · ${x.role}`} · {x.dates} · {x.location}</p>
-        {x.demo && <div class="mt-6 flex flex-wrap gap-2.5"><Action href={x.demo} primary>Live demo</Action>{x.source && <Action href={x.source}>Source on GitHub</Action>}</div>}
       </div>
     </div>
 
@@ -56,11 +54,7 @@ const body = "min-w-0 space-y-4 text-[15px] leading-[1.8] text-muted md:text-bas
         </div></section>
       )}
 
-      <section class={article}><h2 class={h2}>{copy.ending.heading}</h2><div class={body}>
-        {x.demo
-          ? <div class="border border-accent/35 bg-[#111825] p-5 md:p-7"><p>{copy.ending.copy}</p><div class="mt-5"><Action href={x.demo} primary>Live demo</Action></div></div>
-          : <p>{copy.ending.copy}</p>}
-      </div></section>
+      {copy.ending && <section class={article}><h2 class={h2}>{copy.ending.heading}</h2><div class={body}><p>{copy.ending.copy}</p></div></section>}
 
       <section class={article}><h2 class={h2}>Stack</h2><div class={body}><p>{copy.stack}</p></div></section>
     </div>

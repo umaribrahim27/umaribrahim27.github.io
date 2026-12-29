@@ -57,9 +57,7 @@
         "Qdrant",
         "QLoRA",
         "vLLM"
-      ],
-      "demo": "https://huggingface.co/spaces/umaribrahim27/researchgraph",
-      "source": "https://github.com/umaribrahim27/researchgraph-rag"
+      ]
     },
     {
       "id": "fashion-trends",
@@ -222,6 +220,6 @@
     }
   ],
   "footer": {
-    "note": "Built as a static site. ResearchGraph demo hosted on Hugging Face Spaces."
+    "note": "Built as a static site."
   }
 }

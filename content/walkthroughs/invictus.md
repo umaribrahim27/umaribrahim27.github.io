@@ -18,8 +18,5 @@ steps:
   - "The fine-tuned reader works in two passes: first it extracts evidence per paper, then it writes the answer from that evidence only, with page citations."
   - "An LLM judge scores the answer."
 afterSteps: "Retrieval first embedded page images directly. That did not hold up on dense scientific pages, so papers are parsed with Docling first."
-ending:
-  heading: "The live demo"
-  copy: "The demo is a public rebuild of the same architecture, written from scratch on public APIs and data. No code or data from the original project is used. Serving Qwen2.5-VL-7B needs a GPU and the demo runs on free hosting, so a small hosted model stands in for both roles, and PDFs are read as text. It shows how the pipeline works, not how well the original performed. You can watch a full run live, with every tool call and retrieved passage on screen."
 stack: "LangGraph, MCP, Docling, Qdrant, cross-encoder reranking, Qwen2.5-VL-7B, QLoRA, vLLM, LLM judge."
 ---

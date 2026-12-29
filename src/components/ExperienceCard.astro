@@ -3,7 +3,7 @@ import Icon from "./Icon.astro";
 import Tags from "./Tags.astro";
 import Action from "./Action.astro";
 interface Props { experience: any }
-const { id, title, org, role, dates, location, summary, emphasis, tags, demo } = Astro.props.experience;
+const { id, title, org, role, dates, location, summary, emphasis, tags } = Astro.props.experience;
 const [before, after] = summary.split(emphasis);
 const tone = id === "imec" ? "text-accent" : id === "researchgraph" ? "text-mint" : "text-copper";
 ---
@@ -19,6 +19,5 @@ const tone = id === "imec" ? "text-accent" : id === "researchgraph" ? "text-mint
   <div class="mt-auto"><Tags tags={tags} /></div>
   <div class="mt-5 flex flex-wrap gap-2">
     <Action href={`/${id}`} primary>Walkthrough</Action>
-    {demo && <Action href={demo}>Live demo</Action>}
   </div>
 </article>
